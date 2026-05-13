@@ -1,0 +1,17 @@
+# Optional: join shared network (เช่น เมื่อมี reverse proxy หรือ backend ชื่อ api ในเครือข่ายเดียวกัน)
+#
+#   docker network create sala-panya_net
+#   docker compose -f docker-compose.yml -f docker-compose.network.yaml up --build
+#
+# หมายเหตุ: ค่า NEXT_PUBLIC_* ถูกฝังตอน build — ถ้าเบราว์เซอร์เรียก API ผ่านโดเมนภายนอก
+# ให้ตั้ง NEXT_PUBLIC_API_URL ตอน build (build arg) ให้ตรง URL ที่ผู้ใช้เปิดได้
+
+services:
+  web:
+    networks:
+      - sala-panya
+
+networks:
+  sala-panya:
+    name: sala-panya_net
+    external: true
