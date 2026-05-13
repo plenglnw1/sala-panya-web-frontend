@@ -1,0 +1,19 @@
+# Run from this directory:  docker compose up --build
+# Web: http://localhost:3000
+#
+# NEXT_PUBLIC_API_URL = URL ที่ "เบราว์เซอร์บนเครื่องผู้ใช้" เรียก API ได้
+# ถ้ารัน backend แยกที่พอร์ต 8000: ใช้ http://localhost:8000 (ค่าเริ่ม)
+# ถ้า backend อยู่คนละเครื่อง: ตั้งเป็น URL นั้น แล้ว build ใหม่
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    image: sala-panya-web:local
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
